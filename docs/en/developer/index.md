@@ -20,7 +20,7 @@ the `browser` engine (headless Chromium via puppeteer):
 
 
 Everything on the Node side is written so it can run unchanged under
-`bun --compile` — there's no build step required for development.
+`bun build --compile --aot` — there's no build step required for development.
 
 ## Repo layout
 

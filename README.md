@@ -94,7 +94,6 @@ await renderChart({ chart, engine: 'browser' })
 Notes on the `skia` engine:
 
 - `chartjs-plugin-zoom` is **not** included (it is an interaction-only plugin that needs a live DOM); use the `browser` engine if you rely on it.
-- In a `bun build --compile` standalone binary, `euler` / `venn` charts fall back to an ellipse renderer (minor overlap-fill artifacts) due to a skia-canvas quirk under the compiled runtime. `bun run`, the npm library, and the server render them at full fidelity.
 
 The two engines cache independently (the cache hash includes the engine).
 
@@ -620,12 +619,14 @@ Bun can compile the entire project into a standalone executable:
 ```bash
 bun run build
 # or directly:
-bun build src/index.ts --compile --outfile chartjs2img
+bun build src/index.ts --compile --aot --outfile chartjs2img
 ```
+
+This needs Bun 1.5 or later. The program is [compiled ahead of time](https://bun.com/docs/compiler/aot), so the binary starts several times faster, but it only runs on the OS and CPU you build on.
 
 This produces a `./chartjs2img` binary that can be distributed without requiring Bun or Node.js on the target machine. The `skia` engine (native Skia canvas) is fully embedded — the binary renders every built-in example type on the default engine with no external dependencies.
 
-> **Note:** The `browser` engine's Chromium is **not** bundled into the binary, but it is **downloaded automatically** on first use if not found. For the default `skia` engine nothing extra is needed. (One caveat: `euler` / `venn` charts on the `skia` engine use an ellipse fallback inside the compiled binary — see [Rendering Engines](#rendering-engines).)
+> **Note:** The `browser` engine's Chromium is **not** bundled into the binary, but it is **downloaded automatically** on first use if not found. For the default `skia` engine nothing extra is needed.
 
 ```bash
 # Default skia engine — no browser needed

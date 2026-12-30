@@ -50,7 +50,7 @@
   },
   "scripts": {
     "dev": "bun run src/index.ts serve",
-    "build": "bun build src/index.ts --compile --outfile chartjs2img",
+    "build": "bun build src/index.ts --compile --aot --outfile chartjs2img",
     "start": "bun run src/index.ts serve",
     "cli": "bun run src/index.ts",
     "typecheck": "tsc --noEmit",

@@ -67,6 +67,10 @@ exact real-browser pixel parity and DOM-dependent behavior (e.g.
 The two engines cache independently because `computeHash` includes
 `engine` in its canonical input.
 
+The release binaries are compiled ahead of time with
+`bun build --compile --aot` (Bun 1.5 or later). `scripts/test-binary.sh`
+checks that every example matches the render from source.
+
 ### The cache is deliberately coarse
 
 `computeHash` canonicalizes by JSON-stringifying a stable object shape

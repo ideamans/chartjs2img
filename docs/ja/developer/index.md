@@ -19,7 +19,7 @@ description: 'chartjs2img のリポジトリを読み解いて手を入れるた
 <!-- 図の元データ: docs/diagrams/architecture-overview.gg（`bun run docs:diagrams` で再生成） -->
 
 
-Node 側のコードは全て `bun --compile` でそのまま 1 バイナリになります —
+Node 側のコードは全て `bun build --compile --aot` でそのまま 1 バイナリになります —
 開発時にビルドステップ不要。
 
 ## リポジトリ構成

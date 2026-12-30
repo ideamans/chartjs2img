@@ -74,7 +74,7 @@ jobs:
         with:
           # Pin Bun for reproducible compiled binaries. Bump only after
           # verifying a fresh release cut on every target platform.
-          bun-version: 1.3.0
+          bun-version: 1.5.0
 
       - name: Install dependencies
         shell: bash
@@ -91,7 +91,9 @@ jobs:
           else
             BIN=chartjs2img
           fi
-          bun build src/index.ts --compile --outfile "$BIN"
+          bun run build
+          # A binary that does not start or renders differently must not ship.
+          bash scripts/test-binary.sh "./$BIN"
 
       - name: Stage archive contents
         shell: bash

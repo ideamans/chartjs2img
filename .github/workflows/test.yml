@@ -19,7 +19,7 @@ jobs:
         with:
           # Pinned to match release.yml for reproducibility. Bump only
           # after verifying a fresh release cut on every target platform.
-          bun-version: 1.3.0
+          bun-version: 1.5.0
 
       - name: Install dependencies
         shell: bash
@@ -59,7 +59,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.3.0
+          bun-version: 1.5.0
 
       - uses: actions/setup-node@v7
         with:
@@ -108,7 +108,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.3.0
+          bun-version: 1.5.0
 
       - name: Install dependencies (retries transient download errors)
         shell: bash
@@ -117,8 +117,12 @@ jobs:
       - name: Compile (native)
         shell: bash
         run: |
-          bun build src/index.ts --compile \
-            --outfile=chartjs2img${{ matrix.ext }}
+          bun run build
+          ls -l chartjs2img*
+
+      - name: Compare every example with the source render
+        shell: bash
+        run: bash scripts/test-binary.sh ./chartjs2img${{ matrix.ext }}
 
       - uses: actions/upload-artifact@v6
         with:
@@ -136,7 +140,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.3.0
+          bun-version: 1.5.0
 
       - name: Install dependencies (retries transient download errors)
         shell: bash

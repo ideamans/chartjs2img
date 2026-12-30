@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **The release binaries are compiled ahead of time** (`bun build --compile
+  --aot`, Bun 1.5). On an Apple M4 Pro, rendering one chart takes 116 ms
+  instead of 503 ms, start to exit. Building from source needs Bun 1.5.
+
+### Fixed
+
+- `euler` / `venn` charts in the binary no longer fall back to the ellipse
+  renderer; they match `bun run` and the npm library.
+
+### Added
+
+- `scripts/test-binary.sh` compares every example rendered by the binary with
+  the render from source. CI and the release workflow run it on all platforms.
+
 ## 0.7.2 — 2026-11-10
 
 ### Fixed

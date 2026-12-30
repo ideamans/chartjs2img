@@ -38,17 +38,11 @@ export function installSkiaPolyfills(): void {
 
   if (typeof g.window === 'undefined') {
     // venn probes `window.Path2D`; a real skia Path2D (which parses SVG path
-    // strings) lets it render its arc-slice fills faithfully.
-    //
-    // EXCEPTION: inside a `bun build --compile` standalone binary,
-    // chartjs-chart-venn's internal `new Path2D(...)` hits a skia-canvas
-    // native-binding quirk (`this.native[fn]`) that does NOT occur under
-    // `bun run`, the npm library, or the server. Detect the compiled binary
-    // (its modules live under a `/$bunfs/` virtual FS) and leave window.Path2D
-    // unset there, so venn falls back to its ctx.ellipse path — minor
-    // overlap-fill artifacts, but it renders instead of throwing.
-    const isCompiledBinary = import.meta.url.includes('/$bunfs/')
-    g.window = isCompiledBinary ? {} : { Path2D }
+    // strings) lets it render its arc-slice fills faithfully. It threw
+    // (`this.native[fn]`) in binaries made with Bun 1.3.0's plain
+    // `bun build --compile`; the ahead-of-time compiled release binary
+    // renders it, which scripts/test-binary.sh checks.
+    g.window = { Path2D }
   }
 
   if (typeof g.document === 'undefined') {
