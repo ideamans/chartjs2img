@@ -68,10 +68,9 @@ HTTP `engine`）。設計上のポイント:
   エンジンごとに別エントリになります。
 - `chartjs-plugin-zoom` は `skia` エンジンに**含まれません**（操作専用で
   静的描画に影響しないため）。必要なら `browser` エンジンを使います。
-- `bun build --compile` の単体バイナリでのみ、`euler` / `venn` は
-  skia-canvas のコンパイル時特有の制約により ellipse フォールバック描画に
-  なります（交差部の塗りに軽微なアーティファクト）。`bun run`・npm
-  ライブラリ・サーバーでは完全な忠実度で描画します。
+- 配布するバイナリは `bun build --compile --aot`（Bun 1.5 以上）で事前
+  コンパイルします。全 example の出力がソースからの描画と一致することを
+  `scripts/test-binary.sh` が確かめます。
 
 ### キャッシュは意図的に粗粒度
 

@@ -141,12 +141,10 @@ bun run src/index.ts render -i chart.json -o chart.png
 
 ::: tip skia in a compiled binary
 The `bun run build` binary embeds the default `skia` engine, so it
-renders every built-in chart type with no external dependencies. One
-caveat: inside the compiled binary, `euler` / `venn` charts fall back
-to an ellipse renderer (minor overlap-fill artifacts) due to a
-skia-canvas quirk under the compiled runtime. `bun run`, the npm
-library, and the HTTP server render venn / euler at full fidelity; so
-does the `browser` engine.
+renders every built-in chart type with no external dependencies, and
+the output is identical to `bun run`. Building it needs Bun 1.5 or
+later: the program is compiled ahead of time, for the OS and CPU you
+build on.
 :::
 
 ## Chromium / Chrome detection

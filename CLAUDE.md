@@ -64,6 +64,15 @@ skia-canvas の install スクリプトはネイティブモジュールを GitH
 504 などで失敗すると再試行せずに落ちる（2026-11-09 に全ジョブがこれで落ちた）。
 ワークフローに install を足すときは、直接 `bun install` を書かずにこのスクリプトを呼ぶ。
 
+## バイナリ（AOT）
+
+配布するバイナリは `bun run build`（`bun build --compile --aot`）で事前コンパイルする。Bun ではまだ実験的な機能なので、
+**起動するだけで良しとせず、`bash scripts/test-binary.sh ./chartjs2img` で全 example をソースからの描画と比べる。** CI とリリースが4環境で回す。
+
+- クロスコンパイルできない。各 OS のランナーでビルドする（skia-canvas のためにもともとそうしている）
+- `--minify` を付けない。skia-canvas がクラス名でネイティブの関数を引くので、`TypeError`（`this.native[...]`）で落ちる
+- Bun の版は test / release / docs / publish の4つのワークフローで揃える。上げるときは `build` ジョブの比較が通ることを確かめる
+
 ## 依存
 
 - `bun.lock` はコミットする（以前は .gitignore していた）。無いと CI の `--frozen-lockfile` が効かず毎回最新を解決し、
